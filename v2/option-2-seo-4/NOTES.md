@@ -1,0 +1,9 @@
+Concept: same signature/option-1 brand DNA, but a single browser-frame template screenshot in the hero with floating "Ready in 10 business days" / hosting chips, and glass cards on lavender/mint gradients.
+What differs: packages side by side in a lavender gradient band; growth as a monthly-vs-prepaid comparison table in a sticky split-scroll layout; vertical numbered 90-day timeline; oversized lime $1,500/$2,500 numerals on graphite investment cards; graphite split trust + How it works band.
+Notes: same verbatim doc2 copy, SEO tags and form as option-1; growth table scrolls sideways on phones with a swipe hint.
+
+## option-2-seo-4 (copy of option-2, SEO section simplified) — 2026-12-15
+Concept: "How SEO works" visual flow. Only #growth (§04) and #journey (§05) changed; §06 combined investment and the rest are identical to option-2.
+- #growth: a 4-step illustrated row with arrows (stacks vertically on phones): "We find what buyers search for" → "We write helpful articles & improve your pages" → "We track & check every week" → "You get a monthly report". Each step has a big pastel/lime icon tile, a number badge and one short sentence from doc2 §04. Below it, two compact plan chips: Website Growth $500/month or $1,000 prepaid / 90 days; Store Growth (graphite) $750/month or $1,500 prepaid / 90 days, "Same core activities, plus up to 10 existing product optimizations/month…". Small print: citations, quarterly totals, AI search readiness (no guaranteed AI mentions), no promises of ranking/traffic/leads/orders, no mandatory SEO renewal.
+- #journey: option-2's vertical numbered Month 1/2/3 timeline, with doc2 §05 text unchanged.
+- Checks (headless Chrome, reduced motion): 360/390/1280 scrollWidth = clientWidth, nothing in #growth/#journey sticks out, one H1, no JS errors (only the site-wide favicon.ico 404, which option-2 also has).

@@ -1,0 +1,3 @@
+Concept: Pricing-first variation of signature/option-1 — after the hero and audience cards, a "Build only" ($500 / $1,000) vs "Build + 90-day Growth" ($1,500 / $2,500) toggle switches the two package cards.
+Differs: offset bento package cards, monthly vs prepaid growth comparison table plus deliverables table directly below, glass month cards, graphite bands for combined investment and final CTA.
+Content: doc2 §01–§07 verbatim only, plus the "Choose your template" gallery (featured.txt, live demos), marquee of template names, audit form (name, business email, company, website URL optional, Website/Store interest).

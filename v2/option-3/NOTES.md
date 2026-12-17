@@ -1,0 +1,3 @@
+Concept: signature/option-1 hero DNA and brand, restructured below the hero as an editorial comparison layout: bento audience (one large lavender card with an oversized 01), packages as a desktop comparison table that stacks into full cards on mobile, growth programs as a comparison table, 90-day journey with oversized outlined 01/02/03 numerals, graphite investment band.
+Differs: table-driven packages and growth, bento audience, big numerals; adds the template-name marquee, floating hero chips, hover lift and scroll-reveal; doc2 §01–§07 copy verbatim, dummy scope/risk blocks removed.
+Open: comparison-table row labels (Price, Pages, Forms…) are short UI labels, not doc sentences; form is a static demo.
