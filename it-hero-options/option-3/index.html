@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwishTag IT Hero — Option 3: Connected Promo Tech Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css">
+<style>
+.hero{
+  position:relative;
+  min-height:100vh;
+  padding:116px clamp(16px,4.2vw,60px) 72px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 50% 54% at 75% 50%, rgba(236,232,255,.85) 0%, rgba(236,232,255,0) 68%),
+    radial-gradient(ellipse 40% 44% at 88% 22%, rgba(227,251,240,.85) 0%, rgba(227,251,240,0) 68%),
+    linear-gradient(180deg,#fafbff 0%,#f5f7fc 100%);
+}
+.hero-grid{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:1340px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap:clamp(24px,3.6vw,48px);
+  align-items:center;
+}
+.copy{max-width:610px}
+
+/* Ecosystem Interactive Stage */
+.eco-stage{
+  position:relative;
+  height:520px;
+  border-radius:32px;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 26px 64px rgba(32,33,36,.09), 0 0 0 1px rgba(32,33,36,.06);
+  overflow:hidden;
+}
+#ecoCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.eco-hub{
+  position:absolute;
+  left:50%;
+  top:47%;
+  transform:translate(-50%,-50%);
+  width:152px;
+  height:152px;
+  border-radius:50%;
+  background:var(--dark);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:14px;
+  box-shadow:
+    0 20px 44px rgba(21,23,26,.28),
+    0 0 0 6px rgba(194,255,2,.38),
+    0 0 0 14px rgba(194,255,2,.12);
+  z-index:3;
+}
+.eco-hub .hub-badge{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--lime);
+  margin-bottom:4px;
+}
+.eco-hub strong{font-size:15.5px;font-weight:800;line-height:1.15}
+.eco-hub span{font-size:10.5px;color:rgba(255,255,255,.72);margin-top:5px}
+
+.eco-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  z-index:4;
+  background:rgba(255,255,255,.95);
+  border:1.5px solid rgba(32,33,36,.09);
+  border-radius:18px;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 12px 28px rgba(32,33,36,.08);
+  cursor:pointer;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+}
+.eco-node:hover, .eco-node.on{
+  border-color:var(--ink);
+  box-shadow:0 14px 32px rgba(32,33,36,.14), 0 0 0 3px rgba(194,255,2,.6);
+  transform:translate(-50%,-50%) scale(1.04);
+}
+.n-ico{
+  width:30px;height:30px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--lavender);
+  color:var(--ink);
+  flex:none;
+}
+.eco-node.on .n-ico{background:var(--lime)}
+.n-ico svg{width:15px;height:15px}
+.eco-node strong{display:block;font-size:12.5px;font-weight:750;color:var(--ink);line-height:1.2}
+.eco-node small{display:block;font-size:10.5px;color:var(--ink-muted);margin-top:1px}
+
+.eco-bar{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:14px;
+  z-index:5;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(32,33,36,.08);
+  border-radius:16px;
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  box-shadow:0 10px 24px rgba(32,33,36,.07);
+}
+.eco-bar strong{color:var(--ink);font-weight:750}
+.eco-bar span{color:var(--ink-muted)}
+.eco-pill{
+  font-size:10.5px;font-weight:800;
+  padding:4px 9px;border-radius:999px;
+  background:var(--lime);color:var(--ink);
+  flex:none;
+}
+
+@media(max-width:1060px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .copy{max-width:none}
+  .eco-stage{height:480px}
+}
+@media(max-width:640px){
+  .hero{padding:96px 16px 88px}
+  .eco-stage{height:430px;border-radius:24px}
+  .eco-hub{width:116px;height:116px;padding:10px}
+  .eco-hub strong{font-size:13px}
+  .eco-hub span{font-size:9.5px}
+  .eco-node{padding:7px 9px;gap:7px;border-radius:14px}
+  .n-ico{width:24px;height:24px;border-radius:8px}
+  .eco-node strong{font-size:11px}
+  .eco-node small{display:none}
+  .eco-bar{font-size:11px;padding:8px 11px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr-wrap">
+  <header class="hdr">
+    <a class="logo" href="https://swishtag.com/" aria-label="SwishTag" style="background-image:url('../logo.svg')"></a>
+    <nav aria-label="Primary">
+      <div class="nav-item" data-mega="solutions">
+        <button class="nav-trigger" type="button" aria-expanded="false">
+          Solutions
+          <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>
+        </button>
+        <div class="mega-menu" role="region" aria-label="IT Development Solutions">
+          <div class="mega-head">
+            <span>IT Development &amp; Commerce Solutions</span>
+            <span class="mega-badge">Software · Automation · AI</span>
+          </div>
+          <div class="mega-grid">
+            <a class="mega-card" href="https://swishtag.com/">
+              <span class="mega-ico lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <div><h4>Custom Software &amp; Portals</h4><p>Bespoke web applications, distributor portals, and quote engines.</p></div>
+            </a>
+            <a class="mega-card" href="https://swishtag.com/">
+              <span class="mega-ico mnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span>
+              <div><h4>Online Stores &amp; Websites</h4><p>High-converting company stores, pop-up shops, and promo sites.</p></div>
+            </a>
+            <a class="mega-card" href="https://swishtag.com/">
+              <span class="mega-ico lim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5 15.5 15.5M18 6v4a2 2 0 0 1-2 2h-3"/></svg></span>
+              <div><h4>ERP, API &amp; Supplier Sync</h4><p>Real-time catalog feeds, inventory bridges, and webhook routing.</p></div>
+            </a>
+            <a class="mega-card" href="https://swishtag.com/">
+              <span class="mega-ico drk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-3.6-6.4-2.1 2.1m-6.6 6.6-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <div><h4>AI &amp; Workflow Automation</h4><p>Automated order processing, artwork checks, and smart routing.</p></div>
+            </a>
+          </div>
+          <div class="mega-foot">
+            <span>Engineered for Distributors, Suppliers &amp; Decorators</span>
+            <a href="https://swishtag.com/">Explore all IT capabilities ↗</a>
+          </div>
+        </div>
+      </div>
+      <a href="https://swishtag.com/">Platforms <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+      <a href="https://swishtag.com/">Industries <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+      <a href="https://swishtag.com/">Resources <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+      <a href="https://swishtag.com/">Company</a>
+    </nav>
+    <a class="cta" href="https://swishtag.com/"><span class="lbl">Book a Demo</span> <span class="arrow">↗</span></a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </header>
+  <div class="mob-drawer" role="navigation" aria-label="Mobile menu">
+    <a href="https://swishtag.com/">Solutions <span>▾</span></a>
+    <div class="mob-sub">
+      <span>Custom Software &amp; Portals</span>
+      <span>Online Stores &amp; Websites</span>
+      <span>ERP, API &amp; Supplier Sync</span>
+      <span>AI &amp; Workflow Automation</span>
+    </div>
+    <a href="https://swishtag.com/">Platforms <span>↗</span></a>
+    <a href="https://swishtag.com/">Industries <span>↗</span></a>
+    <a href="https://swishtag.com/">Resources <span>↗</span></a>
+    <a href="https://swishtag.com/">Company <span>↗</span></a>
+  </div>
+</div>
+
+<main class="hero">
+  <div class="hero-grid">
+    <div class="copy">
+      <p class="eyebrow"><span class="dot"></span>PROMOTIONAL PRODUCTS TECHNOLOGY PARTNER</p>
+      <h1 class="hero-h1">Promotional Products Technology Company. Commerce Without Chaos.</h1>
+      <p class="sub">Giving your business the power to <mark>Soar High.</mark></p>
+      <p class="sub2">with beautifully designed software, automation, and AI.</p>
+      <div class="ctas">
+        <a class="btn lime" href="https://swishtag.com/">Explore Solutions <span class="arrow">↗</span></a>
+        <a class="btn ghost" href="https://swishtag.com/">Book a Demo <span class="arrow">↗</span></a>
+      </div>
+      
+<div class="trust">
+  <div class="seg">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8zm0 0s1.5-5 4.5-3.5S15 8 12 8z"/></svg>Distributors</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>Suppliers</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#202124" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Decorators</span>
+  </div>
+  <p>A promo tech company built for promotional products distributors, suppliers and decorators.</p>
+</div>
+
+    </div>
+
+    <div class="eco-stage" id="ecoStage">
+      <canvas id="ecoCanvas" aria-hidden="true"></canvas>
+      <div class="eco-hub">
+        <span class="hub-badge">Unified Core</span>
+        <strong>SwishTag Core</strong>
+        <span>Software · Automation · AI</span>
+      </div>
+
+      <div class="eco-node on" data-node="0" style="left:21%;top:19%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg></span>
+        <div><strong>Distributors</strong><small>Order Portals</small></div>
+      </div>
+      <div class="eco-node" data-node="1" style="left:79%;top:19%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/></svg></span>
+        <div><strong>Suppliers</strong><small>Catalog Feed</small></div>
+      </div>
+      <div class="eco-node" data-node="2" style="left:85%;top:49%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+        <div><strong>Decorators</strong><small>Production Queue</small></div>
+      </div>
+      <div class="eco-node" data-node="3" style="left:76%;top:74%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
+        <div><strong>Online Stores</strong><small>Storefront Engine</small></div>
+      </div>
+      <div class="eco-node" data-node="4" style="left:24%;top:74%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5 15.5 15.5"/></svg></span>
+        <div><strong>ERP &amp; APIs</strong><small>Webhook Active</small></div>
+      </div>
+      <div class="eco-node" data-node="5" style="left:15%;top:49%">
+        <span class="n-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><strong>AI Agents</strong><small>Smart Routing</small></div>
+      </div>
+
+      <div class="eco-bar">
+        <div><strong id="ecoTitle">Distributors ↔ SwishTag Core</strong> <span id="ecoDesc">· Unified quote, order &amp; portal sync</span></div>
+        <span class="eco-pill" id="ecoState">Synced</span>
+      </div>
+    </div>
+  </div>
+</main>
+<nav class="sw" aria-label="IT Hero options"><a href="../">← All 4 options</a><a href="../option-1/">1</a><a href="../option-2/">2</a><a href="../option-3/" class="on">3</a><a href="../option-4/">4</a><span class="nm">Connected Tech Ecosystem</span></nav>
+<script src="../shared.js"></script>
+<script>
+(function(){
+  const stage = document.getElementById('ecoStage');
+  const canvas = document.getElementById('ecoCanvas');
+  const ctx = canvas.getContext('2d');
+  const nodeEls = Array.from(document.querySelectorAll('.eco-node'));
+  const info = [
+    ["Distributors ↔ SwishTag Core", "· Unified quote, order & portal sync", "Synced"],
+    ["Suppliers ↔ SwishTag Core", "· Live catalog feeds & inventory API", "Live"],
+    ["Decorators ↔ SwishTag Core", "· Automated artwork & production queue", "Ready"],
+    ["Online Stores ↔ SwishTag Core", "· Multi-brand storefronts & checkout", "Live"],
+    ["ERP & APIs ↔ SwishTag Core", "· Bidirectional webhooks & PO bridge", "Webhook Active"],
+    ["AI Agents ↔ SwishTag Core", "· Smart routing & workflow automation", "Active"]
+  ];
+  let active = 0, manual = false;
+  function setActive(i){
+    active = i;
+    nodeEls.forEach((el, idx) => el.classList.toggle('on', idx === i));
+    document.getElementById('ecoTitle').textContent = info[i][0];
+    document.getElementById('ecoDesc').textContent = info[i][1];
+    document.getElementById('ecoState').textContent = info[i][2];
+  }
+  nodeEls.forEach((el, idx) => {
+    el.addEventListener('mouseenter', () => { manual = true; setActive(idx); });
+    el.addEventListener('click', () => { manual = true; setActive(idx); });
+  });
+  setInterval(() => { if (!manual) setActive((active + 1) % nodeEls.length); }, 3400);
+
+  let W = 0, H = 0, dpr = 1;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = stage.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const packets = Array.from({length: 12}, (_, i) => ({
+    node: i % 6,
+    t: (i * 0.17) % 1,
+    speed: 0.0045 + (i % 3) * 0.0014,
+    dir: i % 2 === 0 ? 1 : -1
+  }));
+
+  function quadPt(p0, cp, p1, t){
+    const u = 1 - t;
+    return {
+      x: u*u*p0.x + 2*u*t*cp.x + t*t*p1.x,
+      y: u*u*p0.y + 2*u*t*cp.y + t*t*p1.y
+    };
+  }
+
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    const cx = W * 0.5, cy = H * 0.47;
+
+    // Subtle concentric orbital rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(32,33,36,0.055)';
+    ctx.lineWidth = 1;
+    [Math.min(W,H)*0.27, Math.min(W,H)*0.41].forEach(rad => {
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.stroke();
+    });
+    ctx.restore();
+
+    const pts = nodeEls.map(el => ({
+      x: (parseFloat(el.style.left) / 100) * W,
+      y: (parseFloat(el.style.top) / 100) * H
+    }));
+
+    // Draw bezier conduits
+    pts.forEach((p, idx) => {
+      const mx = (cx + p.x) / 2 + (idx % 2 === 0 ? 18 : -18);
+      const my = (cy + p.y) / 2 - 14;
+      const isAct = idx === active;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.quadraticCurveTo(mx, my, p.x, p.y);
+      ctx.strokeStyle = isAct ? 'rgba(138,194,0,0.75)' : 'rgba(32,33,36,0.12)';
+      ctx.lineWidth = isAct ? 2.6 : 1.4;
+      ctx.stroke();
+    });
+
+    // Draw animated light packets
+    packets.forEach(pk => {
+      pk.t += pk.speed * pk.dir;
+      if (pk.t > 1) pk.t = 0;
+      if (pk.t < 0) pk.t = 1;
+      const p = pts[pk.node];
+      const mx = (cx + p.x) / 2 + (pk.node % 2 === 0 ? 18 : -18);
+      const my = (cy + p.y) / 2 - 14;
+      const pos = quadPt({x:cx,y:cy}, {x:mx,y:my}, p, pk.t);
+      const isAct = pk.node === active;
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, isAct ? 5.2 : 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = isAct ? '#c2ff02' : '#7a6ff0';
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = '#202124';
+      ctx.stroke();
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
