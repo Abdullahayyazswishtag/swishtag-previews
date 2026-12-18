@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwishTag IT Development + Rocket Hero Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#202124;--muted:#525866;--lime:#c2ff02;--bg:#f6f7fb;--card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse 60% 42% at 80% 0%, rgba(236,232,255,.7), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 10% 10%, rgba(194,255,2,.18), transparent 65%),
+    var(--bg);
+  min-height:100vh;
+  padding:36px clamp(16px,4vw,48px) 72px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1280px;margin:0 auto}
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 20px;border-radius:999px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(32,33,36,.08);box-shadow:0 12px 32px rgba(32,33,36,.06);
+  margin-bottom:34px;
+}
+.logo{display:block;width:138px;height:30px;background:url('./logo.svg') no-repeat left center / contain}
+.top-pill{
+  font-size:12px;font-weight:750;padding:7px 14px;border-radius:999px;
+  background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px;
+}
+.top-pill i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.intro{max-width:780px;margin-bottom:32px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid rgba(32,33,36,.08);margin-bottom:14px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);border:1.5px solid var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:12px}
+.intro p{font-size:16px;line-height:1.58;color:var(--muted)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:24px;
+}
+.card{
+  background:var(--card);
+  border-radius:28px;
+  border:1px solid rgba(32,33,36,.08);
+  box-shadow:0 18px 46px rgba(32,33,36,.07);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 60px rgba(32,33,36,.11)}
+.thumb{
+  display:block;
+  position:relative;
+  aspect-ratio:16 / 10;
+  background:#eef1f7;
+  overflow:hidden;
+  border-bottom:1px solid rgba(32,33,36,.07);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.num{
+  position:absolute;top:14px;left:14px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(32,33,36,.9);color:#fff;font-size:11.5px;font-weight:800;
+}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h2{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.body p{font-size:14px;line-height:1.55;color:var(--muted);flex:1}
+.url-box{
+  font-size:11.5px;font-weight:600;color:var(--ink);
+  background:#f4f6fb;border:1px solid rgba(32,33,36,.08);
+  border-radius:12px;padding:9px 11px;
+  word-break:break-all;line-height:1.4;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:999px;
+  background:var(--lime);color:var(--ink);
+  font-size:13.5px;font-weight:800;text-decoration:none;
+  box-shadow:0 8px 20px rgba(194,255,2,.32);
+  transition:transform .16s, background .16s;
+}
+.btn:hover{background:#d4ff47;transform:translateY(-1px)}
+
+@media(max-width:1020px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="https://swishtag.com/" aria-label="SwishTag"></a>
+    <span class="top-pill"><i></i>IT Development + Sleek Rocket Hybrids · 3 Options</span>
+  </div>
+
+  <div class="intro">
+    <span class="eyebrow"><i></i>SwishTag Hero Concepts</span>
+    <h1>IT Development First. Powered by the SwishTag Rocket.</h1>
+    <p>Three sleek, non-cartoonish hero options that lead with SwishTag’s real IT development capabilities — custom software, company stores, ERP &amp; API integrations, and AI automation — while keeping a photorealistic studio-grade SwishTag rocket as the “Soar High” centerpiece.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <a class="thumb" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-1/" target="_blank" rel="noopener">
+        <span class="num">Option 1</span>
+        <img src="./thumb-1.png" alt="Option 1 — Rocket Powered by SwishTag IT Platform">
+      </a>
+      <div class="body">
+        <h2>Rocket Powered by SwishTag IT Platform</h2>
+        <p>Floating glassmorphic IT platform cards (Storefront Engine, ERP &amp; Supplier API, AI Automation, Order Routing) connected by animated lime data streams to the rising studio tech rocket with subtle 3D mouse parallax.</p>
+        <div class="url-box">https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-1/</div>
+        <a class="btn" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-1/" target="_blank" rel="noopener">Open live preview ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-2/" target="_blank" rel="noopener">
+        <span class="num">Option 2</span>
+        <img src="./thumb-2.png" alt="Option 2 — Code-to-Launch Engineering Split">
+      </a>
+      <div class="body">
+        <h2>Code-to-Launch Engineering Split</h2>
+        <p>A dark-graphite engineering terminal (switchable Order Sync, AI Pipeline, and Storefront tabs) paired beside the studio tech rocket on a live lime thrust beam, with an interactive “Trigger Deploy &amp; Boost” surge.</p>
+        <div class="url-box">https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-2/</div>
+        <a class="btn" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-2/" target="_blank" rel="noopener">Open live preview ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-3/" target="_blank" rel="noopener">
+        <span class="num">Option 3</span>
+        <img src="./thumb-3.png" alt="Option 3 — Executive IT Architecture &amp; Launch Halo">
+      </a>
+      <div class="body">
+        <h2>Executive IT Architecture &amp; Launch Halo</h2>
+        <p>Clean Stripe/Linear editorial polish with a fine architectural grid, concentric orbital rings (“Software · Automation · AI”), interactive status pills, and the calm rising SwishTag rocket inside a luminous halo.</p>
+        <div class="url-box">https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-3/</div>
+        <a class="btn" href="https://abdullahayyazswishtag.github.io/swishtag-previews/it-rocket-options/option-3/" target="_blank" rel="noopener">Open live preview ↗</a>
+      </div>
+    </article>
+  </div>
+</div>
+</body>
+</html>
